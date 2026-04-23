@@ -5,5 +5,7 @@
 
 // Part 1 - Standard LCS using full O(n*m) space
 std::string FullLCS(const std::string& s1, const std::string& s2);
+// Part 2 - Space optimized LCS using 2xM space
+int OptimizedLCS(const std::string& s1, const std::string& s2);
 
 #endif
