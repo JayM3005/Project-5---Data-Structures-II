@@ -2,6 +2,7 @@
 #include <fstream>
 #include <string>
 #include <vector>
+#include <iomanip>
 #include "LCS.hpp"
 
 using namespace std;
@@ -30,8 +31,8 @@ int main() {
     cout << "\nString 2: \n" << string2 << endl;
     cout << "\nLCS: \n" << lcs << endl;
 
-    //Part 2 Setup
-    cout << "\n\nProject 5 - LCS Part 2 Setup" << endl;
+    //Part 2
+    cout << "\n\nProject 5 - LCS Part 2 (Similarity Matrix)" << endl;
     
     ifstream infile2("multiStrings.txt");
     if (!infile2) {
@@ -50,7 +51,28 @@ int main() {
         infile2 >> multiStrings[i];
     }
     infile2.close();
-    cout << "Loaded " << numStrings << " strings for Part 2 processing." << endl;
-    
+
+    // Creating the header row of the table
+    cout << "  ";
+    for(int i = 1; i <= numStrings; i++) {
+        cout << " " << setw(2) << setfill('0') << i;
+    }
+    cout << endl;
+
+    // Checking every pair and creating the grid
+    for(int i = 0; i < numStrings; i++) {
+        cout << setw(2) << setfill('0') << (i + 1);
+        for(int j = 0; j < numStrings; j++) {
+            if(j <= i) {
+                cout << "  -";
+            } else {
+                int lcsLen = OptimizedLCS(multiStrings[i], multiStrings[j]);
+                char similarity = Similarity(multiStrings[i], multiStrings[j], lcsLen);
+                cout << "  " << similarity;
+            }
+        }
+        cout << endl;
+    }
+
     return 0;
 }

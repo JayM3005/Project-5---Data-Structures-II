@@ -61,3 +61,25 @@ int OptimizedLCS(const string& s1, const string& s2) {
     
     return prevRow[n];
 }
+
+// Similarity Logic 
+char Similarity(const string& s1, const string& s2, int lcsLength) {
+    double len1 = s1.length();
+    double len2 = s2.length();
+    
+    double shorter = min(len1, len2);
+    double longer = max(len1, len2);
+    
+    if (shorter == 0) return 'D';
+
+    // High: shorter within 10% of longer (shorter >= longer * 0.90) AND LCS >= 90% of shorter
+    if (shorter >= longer * 0.90 && lcsLength >= shorter * 0.90) return 'H';
+    
+    // Medium: shorter within 20% of longer AND LCS >= 80% of shorter
+    if (shorter >= longer * 0.80 && lcsLength >= shorter * 0.80) return 'M';
+    
+    // Low: shorter within 40% of longer AND LCS >= 50% of shorter
+    if (shorter >= longer * 0.60 && lcsLength >= shorter * 0.50) return 'L';
+    
+    return 'D';
+}
