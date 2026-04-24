@@ -1,0 +1,52 @@
+Jay McIntosh
+Data Structures & Algorithms II
+Project #5 (Longest Common Subsequence)
+User's Manual
+
+Setup:
+    1. Download and unzip file from submission.
+    2. Zip should contain these project files:
+        - main.cpp - The driver program that executes Part 1 and Part 2.
+        - LCS.hpp - Header file for the Dynamic Programming LCS algorithms.
+        - LCS.cpp - Implementation of the full matrix LCS, optimized 2xM LCS, and similarity logic.
+        - twoStrings.txt - The input file containing two large strings for Part 1.
+        - multiStrings.txt - The input file containing an array of strings for Part 2.
+        - Makefile - Script for compiling and cleaning the project.
+        - UserManual.txt - This file.
+        - UML Diagram.png - System and structure diagram.
+
+Compiling:
+    3. The project includes a Makefile for easy compilation. Open a Linux terminal in the project directory and run:
+         make
+
+This should create an executable file named 'lcs'.
+
+Running the program:
+    4. After compiling, run the program by executing:
+         ./lcs
+
+Output:
+    5. The program will automatically run both parts sequentially. It will output the LCS length and sequences for Part 1, followed by the similarity matrix for Part 2:
+
+        --- Project 5: LCS Part 1 ---
+        Loaded String 1 (Length: 963)
+        Loaded String 2 (Length: 948)
+
+        Longest Common Subsequence Length: 794
+
+        [Prints String 1, String 2, and the reconstructed LCS]
+
+        --- Project 5: LCS Part 2 (Similarity Matrix) ---
+           01 02 03 04 05 06 07 08
+        01  -  D  D  D  L  D  M  D
+        02  -  -  D  D  D  D  D  H
+        03  -  -  -  M  D  M  D  D
+        04  -  -  -  -  D  H  D  D
+        05  -  -  -  -  -  D  M  D
+        06  -  -  -  -  -  -  D  D
+        07  -  -  -  -  -  -  -  D
+        08  -  -  -  -  -  -  -  -
+
+***Notes:
+    - User Input: No interactive user input is needed. The program reads directly from twoStrings.txt and multiStrings.txt.
+    - Environment: Tested in WSL/Linux lab environment.
